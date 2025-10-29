@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Lightning URI Events">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input type="date" name="startDate" label="Start Date" value={startDate} onchange={handleStartDateChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input type="date" name="endDate" label="End Date" value={endDate} onchange={handleEndDateChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-align_absolute-center">
+                    <lightning-button variant="brand" label="Load Events" onclick={loadEvents} class="slds-m-top_medium"></lightning-button>
+                </div>
+            </div>
+
+            <template if:true={error}>
+                <p>Error: {errorMessage}</p>
+            </template>
+
+            <lightning-datatable key-field="key" data={rows} columns={columns} hide-checkbox-column="true" sorted-by="eventDate" sorted-direction="desc">
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

@@ -43,6 +43,7 @@ export default class EmClient extends LightningElement {
 
   handleConnect = async () => {
     if (this.isConnected || this.isSubscribing) return;
+
     this.errorMsg = '';
     this.isSubscribing = true;
     this.status = 'Connecting...';
@@ -51,7 +52,6 @@ export default class EmClient extends LightningElement {
       const messageCallback = (message) => {
         // LightningURIEventStream payload is under message.data.payload
         const payload = message?.data?.payload || {};
-        console.log('message callback z', payload);
 
         try {
           const eventRow = {
@@ -63,15 +63,11 @@ export default class EmClient extends LightningElement {
             userId: payload.UserId || ''
           };
 
-          console.log('eventRow', eventRow);
-
           // Prepend newest
           this.events = [eventRow, ...(this.events || [])].slice(0, 200);
         } catch(e) {
           console.debug('error', e && e.message ? e.message : JSON.stringify(e));
         }
-
-        console.log('events', JSON.stringify(this.events));
       };
 
       subscribe(CHANNEL, this.replayId, messageCallback).then((response) => {

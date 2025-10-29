@@ -7,6 +7,12 @@
                 <identifier>c_emClient</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>lightningUriEvents</componentName>
+                <identifier>c_lightningUriEvents</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
