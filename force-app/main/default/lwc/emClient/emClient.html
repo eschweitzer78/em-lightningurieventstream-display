@@ -1,0 +1,79 @@
+<template>
+  <lightning-card title="LightningURIEventStream Client" icon-name="utility:stream">
+    <div class="slds-p-around_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+      <div>
+        <lightning-button variant={connectButtonVariant} label={connectButtonLabel} onclick={handleToggle}
+          disabled={isSubscribing}></lightning-button>
+        <lightning-button class="slds-m-left_small" variant="neutral" label="Clear" onclick={handleClear}
+          disabled={notHasEvents}></lightning-button>
+      </div>
+      <div class="slds-text-body_small">
+        <span class={statusClassName}>
+          {status}
+        </span>
+        <template lwc:if={isSubscribing}>
+          <span class="slds-m-left_x-small">Subscribing…</span>
+        </template>
+      </div>
+    </div>
+
+    <template lwc:if={errorMsg}>
+      <div class="slds-p-horizontal_small">
+        <lightning-formatted-text value={errorMsg} class="slds-text-color_error"></lightning-formatted-text>
+      </div>
+    </template>
+
+    <div class="slds-p-around_small">
+      <template lwc:if={hasEvents}>
+        <div class="slds-scrollable_y" style="max-height: 20rem;">
+          <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th scope="col">
+                  <div class="slds-truncate" title="Time">Time</div>
+                </th>
+                <th scope="col">
+                  <div class="slds-truncate" title="Operation">Operation</div>
+                </th>
+                <th scope="col">
+                  <div class="slds-truncate" title="Page URL">Page URL</div>
+                </th>
+                <th scope="col">
+                  <div class="slds-truncate" title="Record Id">Record Id</div>
+                </th>
+                <th scope="col">
+                  <div class="slds-truncate" title="User Id">User Id</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={events} for:item="row" for:index="index">
+                <tr key={row.eventUuid}>
+                  <td data-label="Time">
+                    <div class="slds-truncate" title={row.time}>{row.time}</div>
+                  </td>
+                  <td data-label="Operation">
+                    <div class="slds-truncate" title={row.operation}>{row.operation}</div>
+                  </td>
+                  <td data-label="Page URL">
+                    <div class="slds-truncate" title={row.pageUrl}>{row.pageUrl}</div>
+                  </td>
+                  <td data-label="Record Id">
+                    <div class="slds-truncate" title={row.recordId}>{row.recordId}</div>
+                  </td>
+                  <td data-label="User Id">
+                    <div class="slds-truncate" title={row.userId}>{row.userId}</div>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+      <template lwc:else>
+        <div class="slds-text-body_small slds-text-color_weak">No events yet. Click Connect and perform actions to
+          generate LightningURIEventStream events.</div>
+      </template>
+    </div>
+  </lightning-card>
+</template>
